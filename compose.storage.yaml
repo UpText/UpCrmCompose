@@ -1,0 +1,12 @@
+# Optional single-host filesystem storage. Use with compose.yaml.
+# The directory must exist and be writable by the API's non-root user.
+services:
+  uptextapi:
+    environment:
+      Services__crmapi__FileStorage__RootPath: /data/attachments
+    volumes:
+      - type: bind
+        source: ${SHARED_STORAGE_PATH:?Set SHARED_STORAGE_PATH to an existing directory}
+        target: /data/attachments
+        bind:
+          create_host_path: false

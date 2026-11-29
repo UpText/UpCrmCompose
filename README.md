@@ -233,8 +233,9 @@ in with the new API; reset those passwords through a trusted administrator flow.
 The old API is incompatible with the new login procedure. The SQL migration is
 reapplied after each DACPAC publish to enforce the API login contract.
 
-The bundled DACPAC was refreshed from UpTextCrm commit
-`e1e3f9856be3f7a4a4620b5f7e8bcb7ff110b7a4` (`auth changes`).
+The bundled DACPAC is built from UpTextCrm commit `35f097940c94bf5b14971810072b082683ca6907` and
+includes the optional filesystem metadata, internal file procedures and read-only
+tenant-name trigger.
 The supported Argon2id profile produces 97-character hashes.
 Keep `db/init-image/PasswordHasher/UpHasher.cs` in sync with UpTextApi's
 `Services/UpHasher.cs` when changing the password profile.
@@ -269,3 +270,12 @@ docker compose up -d --remove-orphans
 ```
 
 Include your usual override files with `-f` when running this command.
+
+## Optional filesystem document storage
+
+SQL Server remains the default for file bytes. To store new documents and images
+in a persistent directory on one Ubuntu host, use the optional
+[`compose.storage.yaml`](compose.storage.yaml) overlay. See
+[FILESYSTEM_STORAGE.md](FILESYSTEM_STORAGE.md) for directory ownership, the
+`SHARED_STORAGE_PATH` setting, updated image requirements and backup guidance.
+The bundled DACPAC includes the SQL/filesystem metadata and file procedures.
