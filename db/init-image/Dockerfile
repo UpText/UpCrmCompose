@@ -47,6 +47,6 @@ COPY --from=password-hasher-build /out /app/password-hasher
 
 RUN sed -i 's/\r$//' /usr/local/bin/init-db.sh \
     && chmod +x /usr/local/bin/init-db.sh \
-    && rm /tmp/sqlpackage.zip
+    && rm -f /tmp/sqlpackage.zip
 
 ENTRYPOINT ["/usr/local/bin/init-db.sh"]
